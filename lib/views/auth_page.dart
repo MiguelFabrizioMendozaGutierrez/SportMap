@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -75,7 +76,7 @@ class _AuthPageState extends State<AuthPage> {
       }
       if (mounted && widget.mode == AuthMode.reset) context.go('/login');
     } catch (e) {
-      if (mounted) setState(() => error = e.toString());
+      if (mounted) setState(() => error = friendlyAuthError(e));
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -200,4 +201,20 @@ class _AuthPageState extends State<AuthPage> {
       ),
     );
   }
+}
+
+String friendlyAuthError(Object error) {
+  if (error is FirebaseAuthException) {
+    return switch (error.code) {
+      'invalid-email' => 'El correo electrónico no es válido.',
+      'email-already-in-use' => 'Este correo ya tiene una cuenta.',
+      'weak-password' => 'La contraseña es demasiado débil.',
+      'wrong-password' ||
+      'invalid-credential' ||
+      'user-not-found' => 'Correo o contraseña incorrectos.',
+      'network-request-failed' => 'Sin conexión. Intenta nuevamente.',
+      _ => 'No se pudo completar la operación: ${error.code}',
+    };
+  }
+  return 'No se pudo completar la operación. Intenta nuevamente.';
 }
