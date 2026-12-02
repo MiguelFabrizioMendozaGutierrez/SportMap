@@ -123,10 +123,15 @@ class _HomePageState extends State<HomePage> {
                             )
                             .toList(),
                       ),
-                      const RichAttributionWidget(
-                        attributions: [
-                          TextSourceAttribution('© OpenStreetMap contributors'),
-                        ],
+                      const Align(
+                        alignment: Alignment.bottomRight,
+                        child: ColoredBox(
+                          color: Color(0xCC121714),
+                          child: Padding(
+                            padding: EdgeInsets.all(4),
+                            child: Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11)),
+                          ),
+                        ),
                       ),
                     ],
                   );

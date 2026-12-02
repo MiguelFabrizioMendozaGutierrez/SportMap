@@ -58,7 +58,9 @@ class _CourtFormPageState extends State<CourtFormPage> {
     final bytes = await image.readAsBytes();
     if (bytes.length > 5 * 1024 * 1024)
       throw Exception('La imagen supera 5 MB');
-    if (!['image/jpeg', 'image/png', 'image/webp'].contains(image.mimeType))
+    final fileName = image.name.toLowerCase();
+    final supportedExtension = ['.jpg', '.jpeg', '.png', '.webp'].any(fileName.endsWith);
+    if (!supportedExtension || (image.mimeType != null && !['image/jpeg', 'image/png', 'image/webp'].contains(image.mimeType)))
       throw Exception('Usa JPG, PNG o WebP');
     final request = http.MultipartRequest(
       'POST',
@@ -213,10 +215,15 @@ class _CourtFormPageState extends State<CourtFormPage> {
                     ),
                   ],
                 ),
-                const RichAttributionWidget(
-                  attributions: [
-                    TextSourceAttribution('© OpenStreetMap contributors'),
-                  ],
+                const Align(
+                  alignment: Alignment.bottomRight,
+                  child: ColoredBox(
+                    color: Color(0xCC121714),
+                    child: Padding(
+                      padding: EdgeInsets.all(4),
+                      child: Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11)),
+                    ),
+                  ),
                 ),
               ],
             ),
