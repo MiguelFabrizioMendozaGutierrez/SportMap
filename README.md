@@ -31,7 +31,7 @@ Modalidad: Individual.
 - Favoritos almacenados localmente.
 - Cierre de sesion.
 
-## Tecnologias previstas
+## Tecnologías integradas en código
 
 - Flutter y Dart
 - Arquitectura MVVM
@@ -56,6 +56,12 @@ https://github.com/MiguelFabrizioMendozaGutierrez/SportMap
 flutter pub get
 flutter run
 
+Antes de ejecutar el flujo completo, configura Firebase y Cloudinary según [docs/CONFIGURACION.md](docs/CONFIGURACION.md). Las reglas de Firestore están en [firestore.rules](firestore.rules). La configuración externa y las pruebas en Android siguen pendientes hasta contar con las credenciales y un dispositivo.
+
+## Documentación
+
+Consulta `docs/ARQUITECTURA.md`, `docs/MANUAL_USUARIO.md`, `docs/PRUEBAS.md`, los informes académicos, guiones y la lista de evidencias en `docs/`.
+
 ## Cronograma
 
 - 02/12/2026: Planificacion y estructura inicial.
@@ -64,4 +70,4 @@ flutter run
 
 ## Estado
 
-Planificacion y estructura inicial del proyecto.
+Implementación inicial del flujo MVP en una rama funcional. El funcionamiento extremo a extremo requiere configurar Firebase y Cloudinary y ejecutar pruebas reales en Android.

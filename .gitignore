@@ -32,6 +32,11 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+android/app/google-services.json
+lib/firebase_options.dart
+.env
+*.jks
+*.keystore
 
 # Symbolication related
 app.*.symbols
