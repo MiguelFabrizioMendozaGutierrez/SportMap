@@ -48,6 +48,31 @@ class _HomePageState extends State<HomePage> {
               (item) => ListTile(
                 title: Text('${item['name']}'),
                 subtitle: Text('${item['sport']} · ${item['address']}'),
+                onTap: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    title: Text('${item['name']}'),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('${item['sport']} · ${item['address']}'),
+                        const SizedBox(height: 12),
+                        Text('${item['description']}'),
+                        const SizedBox(height: 12),
+                        Text(
+                          'Ubicación: ${item['latitude']}, ${item['longitude']}',
+                        ),
+                      ],
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cerrar'),
+                      ),
+                    ],
+                  ),
+                ),
                 trailing: IconButton(
                   icon: const Icon(Icons.favorite),
                   onPressed: () async {
@@ -138,45 +163,6 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ],
-                  );
-                if (tab == 2)
-                  return FutureBuilder<List<Map<String, Object?>>>(
-                    future: FavoritesService().list(uid),
-                    builder: (context, fav) {
-                      if (!fav.hasData)
-                        return const Center(child: CircularProgressIndicator());
-                      if (fav.data!.isEmpty)
-                        return const Center(
-                          child: Text('Aún no tienes favoritos'),
-                        );
-                      return ListView(
-                        children: fav.data!
-                            .map(
-                              (item) => ListTile(
-                                title: Text('${item['name']}'),
-                                subtitle: Text('${item['address']}'),
-                                trailing: IconButton(
-                                  icon: const Icon(Icons.favorite),
-                                  onPressed: () async {
-                                    await FavoritesService().remove(
-                                      uid,
-                                      '${item['courtId']}',
-                                    );
-                                    setState(() {});
-                                  },
-                                ),
-                                onTap: () {
-                                  final match = courts.where(
-                                    (c) => c.id == item['courtId'],
-                                  );
-                                  if (match.isNotEmpty)
-                                    context.push('/court', extra: match.first);
-                                },
-                              ),
-                            )
-                            .toList(),
-                      );
-                    },
                   );
                 if (tab == 3)
                   return ListView(
