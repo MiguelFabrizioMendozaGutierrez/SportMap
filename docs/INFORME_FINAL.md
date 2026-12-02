@@ -1,9 +1,35 @@
-# SportMap — Informe final
+# SportMap — Informe final de Programación Móvil
 
-**Objetivo:** descubrir, registrar y localizar canchas deportivas. **Integrante y aporte:** Miguel Fabrizio Mendoza Gutierrez — desarrollo, integración, pruebas y documentación. **Universidad:** Univalle. **Asignatura:** Programación Móvil.
+**Universidad:** Univalle. **Integrante:** Miguel Fabrizio Mendoza Gutierrez. **Modalidad:** individual.
 
-**Funciones implementadas en código:** autenticación, gestión de canchas, mapa, fotografías y favoritos. La puesta en marcha depende de la configuración externa descrita en `CONFIGURACION.md`.
+## Objetivo
 
-**Datos:** Firestore `users` y `canchas`; SQLite `favoritos` con clave `userId,courtId`. Las reglas de propiedad están en `firestore.rules` y deben publicarse.
+Desarrollar una aplicación Android para descubrir, registrar y localizar canchas deportivas, consultar sus características y guardar espacios favoritos para consulta local.
 
-**Pruebas reales:** consultar `PRUEBAS.md`; agregar tres resultados reales antes de entregar. **Enlaces:** [GitHub](https://github.com/MiguelFabrizioMendozaGutierrez/SportMap) y [Trello](https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter).
+## Funcionalidades y estado
+
+La aplicación contiene pantallas de acceso, registro, recuperación de contraseña, exploración, mapa, formulario de cancha, detalle, favoritos y perfil. El código conecta Firebase Authentication, Cloud Firestore, Cloudinary, OpenStreetMap y SQLite. El flujo completo aún requiere las credenciales y reglas del proyecto externo, y su comprobación en el emulador. No se presentan estas integraciones como validadas hasta ejecutar el recorrido real.
+
+La interfaz usa Material 3, fondo oscuro y acento verde. La navegación inferior da acceso a Inicio, Mapa, Favoritos y Perfil. `go_router` protege las rutas privadas según el usuario actual. Las reglas de Firestore permiten modificar o eliminar una cancha solo al creador.
+
+## Esquema de datos
+
+| Base | Entidad | Datos principales |
+| --- | --- | --- |
+| Firestore | `users/{uid}` | Nombre, correo, fecha de creación. |
+| Firestore | `canchas/{id}` | Nombre, deporte, descripción, dirección, tipo, horario, precio, fotografía, coordenadas, dueño y fecha. |
+| SQLite | `favoritos` | Usuario y cancha como clave compuesta; nombre, deporte, descripción, URL, dirección y coordenadas. |
+
+## Aportes individuales
+
+| Integrante | Aportes |
+| --- | --- |
+| Miguel Fabrizio Mendoza Gutierrez | Planificación, interfaz, arquitectura MVVM, integraciones, pruebas, documentación y gestión de GitHub/Trello. |
+
+## Pruebas ejecutadas
+
+El 2 de diciembre de 2026, `flutter analyze` informó **No issues found**. `flutter test` aprobó **5/5** casos: identidad de Splash, dos mensajes de autenticación, búsqueda y filtro. Las salidas reales están en `docs/evidencias/`. Las pruebas de autenticación, fotografía y persistencia con servicios externos siguen pendientes.
+
+## Enlaces y pendientes
+
+[Repositorio GitHub](https://github.com/MiguelFabrizioMendozaGutierrez/SportMap) y [tablero Trello](https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter). Antes de la entrega final: configurar Firebase y Cloudinary, publicar reglas, ejecutar los 20 casos del recorrido, adjuntar capturas reales, grabar el video y verificar el APK. Consultar `CONFIGURACION.md`, `PRUEBAS.md` y `EVIDENCIAS.md`.

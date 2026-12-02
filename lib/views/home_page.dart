@@ -8,6 +8,7 @@ import '../models/court.dart';
 import '../repositories/court_repository.dart';
 import '../services/favorites_service.dart';
 import '../viewmodels/auth_viewmodel.dart';
+import '../utils/court_filters.dart';
 
 const sports = [
   'Todos',
@@ -129,7 +130,10 @@ class _HomePageState extends State<HomePage> {
                           color: Color(0xCC121714),
                           child: Padding(
                             padding: EdgeInsets.all(4),
-                            child: Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11)),
+                            child: Text(
+                              '© OpenStreetMap contributors',
+                              style: TextStyle(fontSize: 11),
+                            ),
                           ),
                         ),
                       ),
@@ -213,13 +217,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ],
                   );
-                final filtered = courts
-                    .where(
-                      (c) =>
-                          c.name.toLowerCase().contains(query.toLowerCase()) &&
-                          (sport == 'Todos' || c.sport == sport),
-                    )
-                    .toList();
+                final filtered = filterCourts(courts, query, sport);
                 return Column(
                   children: [
                     Padding(
