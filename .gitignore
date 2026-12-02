@@ -37,6 +37,7 @@ lib/firebase_options.dart
 .env
 *.jks
 *.keystore
+/test_assets/
 
 # Symbolication related
 app.*.symbols

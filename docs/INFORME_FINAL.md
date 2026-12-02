@@ -28,7 +28,7 @@ La interfaz usa Material 3, fondo oscuro y acento verde. La navegación inferior
 
 ## Pruebas ejecutadas
 
-El 2 de diciembre de 2026, `flutter analyze` informó **No issues found**. `flutter test` aprobó **5/5** casos: identidad de Splash, dos mensajes de autenticación, búsqueda y filtro. Las salidas reales están en `docs/evidencias/`. Las pruebas de autenticación, fotografía y persistencia con servicios externos siguen pendientes.
+El 2 de diciembre de 2026, `flutter analyze` informó **No issues found**. `flutter test` aprobó **8/8** casos: identidad de Splash, dos mensajes de autenticación, búsqueda, filtro y tres validaciones de imagen. También se publicó un ruleset Firestore y se verificó una carga real por API en Cloudinary. Las salidas reales están en `docs/evidencias/`. El recorrido completo en Android sigue pendiente.
 
 ## Enlaces y pendientes
 

@@ -1,15 +1,13 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
-import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../models/court.dart';
 import '../repositories/court_repository.dart';
+import '../services/cloudinary_service.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import 'home_page.dart';
 
@@ -50,32 +48,6 @@ class _CourtFormPageState extends State<CourtFormPage> {
     super.dispose();
   }
 
-  Future<String> upload(XFile image) async {
-    const cloud = String.fromEnvironment('CLOUDINARY_CLOUD_NAME');
-    const preset = String.fromEnvironment('CLOUDINARY_UPLOAD_PRESET');
-    if (cloud.isEmpty || preset.isEmpty)
-      throw Exception('Configura Cloudinary con --dart-define');
-    final bytes = await image.readAsBytes();
-    if (bytes.length > 5 * 1024 * 1024)
-      throw Exception('La imagen supera 5 MB');
-    final fileName = image.name.toLowerCase();
-    final supportedExtension = ['.jpg', '.jpeg', '.png', '.webp'].any(fileName.endsWith);
-    if (!supportedExtension || (image.mimeType != null && !['image/jpeg', 'image/png', 'image/webp'].contains(image.mimeType)))
-      throw Exception('Usa JPG, PNG o WebP');
-    final request = http.MultipartRequest(
-      'POST',
-      Uri.parse('https://api.cloudinary.com/v1_1/$cloud/image/upload'),
-    );
-    request.fields['upload_preset'] = preset;
-    request.files.add(
-      http.MultipartFile.fromBytes('file', bytes, filename: image.name),
-    );
-    final response = await http.Response.fromStream(await request.send());
-    if (response.statusCode != 200)
-      throw Exception('No se pudo subir la imagen: ${response.body}');
-    return jsonDecode(response.body)['secure_url'] as String;
-  }
-
   Future<void> save() async {
     if (!form.currentState!.validate()) return;
     if (photo == null && (widget.court?.imageUrl.isEmpty ?? true)) {
@@ -92,7 +64,7 @@ class _CourtFormPageState extends State<CourtFormPage> {
         throw Exception('No puedes editar esta cancha');
       final url = photo == null
           ? widget.court?.imageUrl ?? ''
-          : await upload(photo!);
+          : await CloudinaryService().upload(photo!);
       await CourtRepository().save(
         Court(
           id: widget.court?.id ?? '',
@@ -221,7 +193,10 @@ class _CourtFormPageState extends State<CourtFormPage> {
                     color: Color(0xCC121714),
                     child: Padding(
                       padding: EdgeInsets.all(4),
-                      child: Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 11)),
+                      child: Text(
+                        '© OpenStreetMap contributors',
+                        style: TextStyle(fontSize: 11),
+                      ),
                     ),
                   ),
                 ),

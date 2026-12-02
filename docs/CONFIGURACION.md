@@ -4,7 +4,7 @@
 
 El proyecto configurado es `sportmap-f08ba` y el paquete Android es `com.sportmap.sportmap`. `android/app/google-services.json` está presente localmente y excluido de Git. El plugin Gradle de Google Services lee ese archivo para inicializar Firebase en Android. Cloud Firestore se creó en modo producción. Hay que verificar que el proveedor Correo/Contraseña de Firebase Authentication esté habilitado.
 
-Las reglas locales están en `firestore.rules`, enlazadas mediante `firebase.json`. Publicarlas con `firebase deploy --only firestore:rules --project sportmap-f08ba` desde una sesión Firebase CLI autorizada. El despliegue debe verificarse en la consola antes de registrar canchas. No subir credenciales privadas.
+Las reglas locales están en `firestore.rules`, enlazadas mediante `firebase.json`. El 2 de diciembre de 2026 se publicaron con Firebase CLI; el despliegue informó `Deploy complete!` y el ruleset `98361c36-98de-438b-9351-e19e2e2fc280`. Repetir tras modificar las reglas: `firebase deploy --only firestore:rules --project sportmap-f08ba`. No subir credenciales privadas.
 
 ## Cloudinary
 
