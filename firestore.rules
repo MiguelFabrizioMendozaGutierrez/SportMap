@@ -4,10 +4,12 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function validCourt() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'sport', 'description', 'address', 'isPublic', 'hours', 'price', 'imageUrl', 'latitude', 'longitude', 'ownerId', 'createdAt'])
+      return d.keys().hasOnly(['name', 'sport', 'sports', 'description', 'address', 'isPublic', 'hours', 'price', 'imageUrl', 'latitude', 'longitude', 'ownerId', 'createdAt'])
         && d.keys().hasAll(['name', 'sport', 'description', 'address', 'isPublic', 'hours', 'price', 'imageUrl', 'latitude', 'longitude', 'ownerId', 'createdAt'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 120
         && d.sport in ['Baloncesto', 'Fútbol', 'Voleibol', 'Tenis', 'Fútbol de salón', 'Multideportivo']
+        && (!('sports' in d) || (d.sports is list && d.sports.size() > 0 && d.sports.size() <= 6
+          && d.sports.hasOnly(['Baloncesto', 'Fútbol', 'Voleibol', 'Tenis', 'Fútbol de salón'])))
         && d.description is string && d.description.size() <= 2000
         && d.address is string && d.address.size() > 0 && d.address.size() <= 300
         && d.hours is string && d.hours.size() > 0 && d.hours.size() <= 150

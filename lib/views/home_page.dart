@@ -119,8 +119,16 @@ class _HomePageState extends State<HomePage> {
                 final courts = snapshot.data!;
                 if (tab == 1)
                   return FlutterMap(
-                    options: const MapOptions(
-                      initialCenter: LatLng(-17.3935, -66.1570),
+                    key: ValueKey(
+                      courts.isEmpty ? 'empty-map' : courts.first.id,
+                    ),
+                    options: MapOptions(
+                      initialCenter: courts.isEmpty
+                          ? const LatLng(-17.3935, -66.1570)
+                          : LatLng(
+                              courts.first.latitude,
+                              courts.first.longitude,
+                            ),
                       initialZoom: 12,
                     ),
                     children: [

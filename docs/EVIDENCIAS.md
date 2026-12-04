@@ -7,3 +7,5 @@ Capturas reales del emulador Android `Pixel_10_Pro_XL` (3 de diciembre de 2026):
 `07_cloudinary_upload.txt`, `14_flutter_analyze.txt` y `15_flutter_test.txt` son registros reales de terminal/API. La foto de Cloudinary fue subida por API para comprobar el preset; aún falta la carga desde el selector Android. Las capturas de cancha, detalle y favorito persistente siguen pendientes.
 
 `16_apk_compilacion.txt` registra la compilación del APK release, su tamaño y SHA256. El archivo APK se entrega desde `build/app/outputs/flutter-apk/app-release.apk` y no se sube a Git.
+
+Capturas locales `20_android_cancha_real_inicio.png`, `21_android_cancha_real_detalle.png`, `22_android_favorito.png`, `23_android_favorito_sin_conexion.png`, `24_android_detalle_sin_conexion.png`, `25_android_mapa_cancha_real.png`, `26_android_filtro_baloncesto.png`, `27_android_filtro_voleibol.png` y `28_android_filtro_tenis.png` muestran la cancha proporcionada por el usuario. No se incluyen en Git porque algunas contienen la fotografía con personas; permanecen disponibles en este equipo para la exposición. La foto original tampoco se copia al repositorio.

@@ -1,7 +1,7 @@
 Fecha local: 2026-12-03
-Comando: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
-Resultado: Built build\app\outputs\flutter-apk\app-release.apk
-Tamaño: 56424685 bytes
-SHA256: 10F90E06D08636417D372ADDE1C26569A2E1191B78B1F94C5E95D41712E2C718
-Emulador probado: Pixel_10_Pro_XL (APK debug instalado)
-APK release: adb install -r completó con Success; la app abrió con la sesión autenticada y mostró Inicio.
+Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
+Resultado: build\app\outputs\flutter-apk\app-release.apk
+Tamaño: 56506617 bytes
+SHA256: 8FEF38E40BAE54B6EE0A2C8905F9022341B565CB982393ED71DC5274A2FE1B11
+Instalación Android: adb install -r -> Success
+Verificado: inicio, cancha real, foto, mapa, filtros multideportivos y favoritos

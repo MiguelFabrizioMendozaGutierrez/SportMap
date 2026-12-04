@@ -39,4 +39,23 @@ void main() {
   test('filtra por deporte', () {
     expect(filterCourts(courts, '', 'Tenis').map((c) => c.id), ['2']);
   });
+  test('cancha multideportiva aparece en sus deportes', () {
+    const multi = Court(
+      id: '3',
+      name: 'Cancha Multifuncional',
+      sport: 'Multideportivo',
+      sports: ['Baloncesto', 'Voleibol', 'Fútbol de salón'],
+      description: '',
+      address: '',
+      isPublic: true,
+      hours: '',
+      price: 0,
+      imageUrl: '',
+      latitude: 0,
+      longitude: 0,
+      ownerId: 'a',
+    );
+    expect(filterCourts([multi], '', 'Voleibol').map((c) => c.id), ['3']);
+    expect(filterCourts([multi], '', 'Tenis'), isEmpty);
+  });
 }

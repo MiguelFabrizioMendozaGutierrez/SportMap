@@ -5,6 +5,7 @@ class Court {
     required this.id,
     required this.name,
     required this.sport,
+    this.sports = const [],
     required this.description,
     required this.address,
     required this.isPublic,
@@ -16,6 +17,8 @@ class Court {
     required this.ownerId,
   });
   final String id, name, sport, description, address, hours, imageUrl, ownerId;
+  final List<String> sports;
+  List<String> get availableSports => sports.isEmpty ? [sport] : sports;
   final bool isPublic;
   final double price, latitude, longitude;
   factory Court.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -24,6 +27,9 @@ class Court {
       id: doc.id,
       name: d['name'] ?? '',
       sport: d['sport'] ?? '',
+      sports:
+          (d['sports'] as List<dynamic>?)?.whereType<String>().toList() ??
+          const [],
       description: d['description'] ?? '',
       address: d['address'] ?? '',
       isPublic: d['isPublic'] ?? true,
@@ -38,6 +44,7 @@ class Court {
   Map<String, dynamic> toMap() => {
     'name': name,
     'sport': sport,
+    'sports': availableSports,
     'description': description,
     'address': address,
     'isPublic': isPublic,

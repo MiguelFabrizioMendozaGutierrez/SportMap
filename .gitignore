@@ -39,6 +39,7 @@ lib/firebase_options.dart
 *.keystore
 /test_assets/
 /android/.kotlin/
+/docs/evidencias/2[0-9]_android_*.png
 
 # Symbolication related
 app.*.symbols

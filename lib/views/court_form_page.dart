@@ -29,7 +29,17 @@ class _CourtFormPageState extends State<CourtFormPage> {
   late final price = TextEditingController(
     text: widget.court?.price.toString() ?? '0',
   );
+  late final latitude = TextEditingController(
+    text: (widget.court?.latitude ?? -17.3935).toString(),
+  );
+  late final longitude = TextEditingController(
+    text: (widget.court?.longitude ?? -66.1570).toString(),
+  );
+  final mapController = MapController();
   late String sport = widget.court?.sport ?? sports[1];
+  late Set<String> selectedSports = widget.court == null
+      ? {sports[1]}
+      : widget.court!.availableSports.toSet();
   late bool isPublic = widget.court?.isPublic ?? true;
   late LatLng location = LatLng(
     widget.court?.latitude ?? -17.3935,
@@ -38,6 +48,22 @@ class _CourtFormPageState extends State<CourtFormPage> {
   XFile? photo;
   bool saving = false;
   String? error;
+
+  void updateLocationFromFields() {
+    final lat = double.tryParse(latitude.text.trim());
+    final lon = double.tryParse(longitude.text.trim());
+    if (lat == null ||
+        lon == null ||
+        lat < -90 ||
+        lat > 90 ||
+        lon < -180 ||
+        lon > 180)
+      return;
+    final point = LatLng(lat, lon);
+    setState(() => location = point);
+    mapController.move(point, mapController.camera.zoom);
+  }
+
   @override
   void dispose() {
     name.dispose();
@@ -45,11 +71,20 @@ class _CourtFormPageState extends State<CourtFormPage> {
     address.dispose();
     hours.dispose();
     price.dispose();
+    latitude.dispose();
+    longitude.dispose();
+    mapController.dispose();
     super.dispose();
   }
 
   Future<void> save() async {
     if (!form.currentState!.validate()) return;
+    if (sport == 'Multideportivo' && selectedSports.isEmpty) {
+      setState(() => error = 'Selecciona al menos un deporte');
+      return;
+    }
+    final selectedLatitude = double.parse(latitude.text.trim());
+    final selectedLongitude = double.parse(longitude.text.trim());
     if (photo == null && (widget.court?.imageUrl.isEmpty ?? true)) {
       setState(() => error = 'Selecciona una fotografía');
       return;
@@ -70,14 +105,15 @@ class _CourtFormPageState extends State<CourtFormPage> {
           id: widget.court?.id ?? '',
           name: name.text.trim(),
           sport: sport,
+          sports: sport == 'Multideportivo' ? selectedSports.toList() : [sport],
           description: description.text.trim(),
           address: address.text.trim(),
           isPublic: isPublic,
           hours: hours.text.trim(),
           price: double.parse(price.text),
           imageUrl: url,
-          latitude: location.latitude,
-          longitude: location.longitude,
+          latitude: selectedLatitude,
+          longitude: selectedLongitude,
           ownerId: uid,
         ),
       );
@@ -112,8 +148,35 @@ class _CourtFormPageState extends State<CourtFormPage> {
                 .skip(1)
                 .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                 .toList(),
-            onChanged: (s) => setState(() => sport = s!),
+            onChanged: (s) => setState(() {
+              sport = s!;
+              if (s != 'Multideportivo') selectedSports = {s};
+            }),
           ),
+          if (sport == 'Multideportivo') ...[
+            const SizedBox(height: 12),
+            const Text('Deportes disponibles'),
+            Wrap(
+              spacing: 8,
+              children: sports
+                  .skip(1)
+                  .where((s) => s != 'Multideportivo')
+                  .map(
+                    (s) => FilterChip(
+                      label: Text(s),
+                      selected: selectedSports.contains(s),
+                      onSelected: (selected) => setState(() {
+                        if (selected) {
+                          selectedSports.add(s);
+                        } else {
+                          selectedSports.remove(s);
+                        }
+                      }),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
           const SizedBox(height: 12),
           TextFormField(
             controller: description,
@@ -168,8 +231,13 @@ class _CourtFormPageState extends State<CourtFormPage> {
               options: MapOptions(
                 initialCenter: location,
                 initialZoom: 13,
-                onTap: (_, point) => setState(() => location = point),
+                onTap: (_, point) => setState(() {
+                  location = point;
+                  latitude.text = point.latitude.toStringAsFixed(7);
+                  longitude.text = point.longitude.toStringAsFixed(7);
+                }),
               ),
+              mapController: mapController,
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -203,8 +271,49 @@ class _CourtFormPageState extends State<CourtFormPage> {
               ],
             ),
           ),
-          Text(
-            '${location.latitude.toStringAsFixed(5)}, ${location.longitude.toStringAsFixed(5)}',
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: TextFormField(
+                  controller: latitude,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                    signed: true,
+                  ),
+                  decoration: const InputDecoration(labelText: 'Latitud'),
+                  validator: (value) {
+                    final coordinate = double.tryParse(value?.trim() ?? '');
+                    return coordinate == null ||
+                            coordinate < -90 ||
+                            coordinate > 90
+                        ? 'Latitud inválida'
+                        : null;
+                  },
+                  onChanged: (_) => updateLocationFromFields(),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextFormField(
+                  controller: longitude,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                    signed: true,
+                  ),
+                  decoration: const InputDecoration(labelText: 'Longitud'),
+                  validator: (value) {
+                    final coordinate = double.tryParse(value?.trim() ?? '');
+                    return coordinate == null ||
+                            coordinate < -180 ||
+                            coordinate > 180
+                        ? 'Longitud inválida'
+                        : null;
+                  },
+                  onChanged: (_) => updateLocationFromFields(),
+                ),
+              ),
+            ],
           ),
           if (error != null)
             Text(error!, style: const TextStyle(color: Colors.redAccent)),
