@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models/court.dart';
 import '../repositories/court_repository.dart';
@@ -11,30 +10,6 @@ import '../viewmodels/auth_viewmodel.dart';
 class CourtDetailPage extends StatelessWidget {
   const CourtDetailPage({super.key, required this.court});
   final Court court;
-
-  Future<void> openDirections(BuildContext context) async {
-    final destination = '${court.latitude},${court.longitude}';
-    final url = Uri.https('www.google.com', '/maps/dir/', {
-      'api': '1',
-      'destination': destination,
-      'dir_action': 'navigate',
-    });
-    try {
-      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-        throw Exception('No se encontró una aplicación de mapas');
-      }
-    } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'No se pudo abrir la ruta. Revisa tu conexión y la aplicación de mapas.',
-            ),
-          ),
-        );
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +75,7 @@ class CourtDetailPage extends StatelessWidget {
             subtitle: Text('${court.latitude}, ${court.longitude}'),
           ),
           FilledButton.icon(
-            onPressed: () => openDirections(context),
+            onPressed: () => context.push('/route', extra: court),
             icon: const Icon(Icons.directions),
             label: const Text('Cómo llegar'),
           ),

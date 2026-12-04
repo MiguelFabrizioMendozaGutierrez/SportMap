@@ -7,6 +7,7 @@ import '../views/auth_page.dart';
 import '../views/home_page.dart';
 import '../views/court_form_page.dart';
 import '../views/court_detail_page.dart';
+import '../views/court_route_page.dart';
 
 GoRouter buildRouter(AuthViewModel auth) => GoRouter(
   initialLocation: '/splash',
@@ -60,6 +61,10 @@ GoRouter buildRouter(AuthViewModel auth) => GoRouter(
     GoRoute(
       path: '/court',
       builder: (_, state) => CourtDetailPage(court: state.extra as Court),
+    ),
+    GoRoute(
+      path: '/route',
+      builder: (_, state) => CourtRoutePage(court: state.extra as Court),
     ),
   ],
 );

@@ -1,7 +1,7 @@
 Fecha local: 2026-12-03
 Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
 Resultado: build\app\outputs\flutter-apk\app-release.apk
-Tamaño: 56556021 bytes
-SHA256: DC7AAA51BA60D567381A40D55BD5C0EAEF5769B447E2DA7C58CA8820CA084878
+Tamaño: 56873420 bytes
+SHA256: 083AE310A7EC93BA586F6D9AEF2D71330A2DD75A401A9CC1A030EBD011A4C91B
 Instalación Android: adb install -r -> Success
-Verificado: inicio, cancha real, foto, mapa, filtros multideportivos, favoritos y apertura de Google Maps desde Cómo llegar (ruta pendiente de visualizar por pantalla inicial de Maps)
+Verificado: APK release instalado; ruta interna verificada en APK debug con punto de inicio elegido en mapa, geometría de Valhalla y distancia/tiempo

@@ -22,4 +22,6 @@ Conectar un dispositivo o iniciar `flutter emulators --launch Pixel_10_Pro_XL`. 
 
 ## Teselas OpenStreetMap
 
+La ruta interna usa el servidor público de demostración Valhalla (`valhalla1.openstreetmap.de`) solo al solicitar un recorrido. Se identifica con `X-Client-Id: sportmap-univalle`, necesita conexión y está sujeto a uso razonable. Para una publicación con muchos usuarios, configurar un servicio de rutas propio o contratado.
+
 SportMap usa `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, identifica el paquete Android como `com.sportmap.sportmap` y muestra atribución visible. `flutter_map` 8.4 utiliza caché persistente por defecto. No agregar descarga masiva de teselas ni cabeceras que desactiven la caché. Revisar la [política oficial de teselas](https://operations.osmfoundation.org/policies/tiles/) antes de publicar o aumentar el tráfico.
