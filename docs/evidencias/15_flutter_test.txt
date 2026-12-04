@@ -1,0 +1,14 @@
+00:00 +0: loading C:/Users/Asus/Desktop/sportmap/test/auth_error_test.dart
+00:00 +0: C:/Users/Asus/Desktop/sportmap/test/auth_error_test.dart: credenciales incorrectas tienen mensaje comprensible
+00:00 +1: C:/Users/Asus/Desktop/sportmap/test/cloudinary_validation_test.dart: acepta JPG dentro del límite
+00:00 +2: C:/Users/Asus/Desktop/sportmap/test/cloudinary_validation_test.dart: acepta JPG dentro del límite
+00:00 +3: C:/Users/Asus/Desktop/sportmap/test/cloudinary_validation_test.dart: rechaza imágenes mayores de 5 MB
+00:00 +4: C:/Users/Asus/Desktop/sportmap/test/cloudinary_validation_test.dart: rechaza formatos ajenos a imágenes permitidas
+00:00 +5: C:/Users/Asus/Desktop/sportmap/test/cloudinary_validation_test.dart: rechaza archivos vacíos
+00:00 +6: C:/Users/Asus/Desktop/sportmap/test/court_filters_test.dart: busca por nombre sin distinguir mayúsculas
+00:00 +7: C:/Users/Asus/Desktop/sportmap/test/court_filters_test.dart: filtra por deporte
+00:00 +8: C:/Users/Asus/Desktop/sportmap/test/court_filters_test.dart: cancha multideportiva aparece en sus deportes
+00:00 +9: C:/Users/Asus/Desktop/sportmap/test/form_validators_test.dart: registro rechaza correo inválido y contraseñas cortas
+00:00 +10: C:/Users/Asus/Desktop/sportmap/test/form_validators_test.dart: cancha rechaza campos fuera de límites
+00:00 +11: C:/Users/Asus/Desktop/sportmap/test/widget_test.dart: Splash muestra la identidad SportMap
+00:01 +12: All tests passed!

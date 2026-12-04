@@ -1,0 +1,9 @@
+﻿Cloudinary upload API: respuesta real del 02/12/2026
+created_at=2026-12-02T15:55:38Z
+asset_folder=sportmap/canchas
+format=jpg
+bytes=104043
+secure_url=https://res.cloudinary.com/dwawndtij/image/upload/v1796226938/bat9vxobpl8lq3ix0rkl.jpg
+Imagen fuente CC0: https://commons.wikimedia.org/wiki/File:Lec-basketball-court.jpg
+Esta prueba verifica el preset; la selección y subida desde la app Android se comprobarán por separado.
+GET/HEAD de secure_url: HTTP 200, Content-Type image/jpeg (verificado 02/12/2026).

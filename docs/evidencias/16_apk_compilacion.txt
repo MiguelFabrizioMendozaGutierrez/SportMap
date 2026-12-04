@@ -1,0 +1,7 @@
+Fecha local: 2026-12-03
+Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
+Resultado: build\app\outputs\flutter-apk\app-release.apk
+Tamaño: 56971812 bytes
+SHA256: 13E15825B6439E4EB295B7F76592FA23997F47469419F298B7F9F2698867A868
+Instalación Android: adb install -r -> Success
+Verificado: APK release instalado en emulador; formulario vacío rechaza descripción, dirección, horario y coordenadas. Instalación en teléfono físico pendiente (desconectado).
