@@ -12,4 +12,4 @@ El 3 de diciembre de 2026 se compiló `app-debug.apk` (170448755 bytes), se inst
 
 Casos pendientes de prueba real: registro inválido, login incorrecto, rutas protegidas, alta/edición/eliminación de cancha y reglas de propiedad con usuarios distintos, subida de foto desde Android, persistencia de cancha Firestore, búsqueda/filtro con canchas reales y persistencia SQLite de un favorito tras reinicio.
 
-El mismo día, `flutter build apk --release` terminó correctamente. El APK release tiene 56424685 bytes; ruta y SHA256 constan en `evidencias/16_apk_compilacion.txt`. La prueba interactiva descrita arriba usó el APK debug.
+El mismo día, `flutter build apk --release` terminó correctamente. El APK release tiene 56424685 bytes; ruta y SHA256 constan en `evidencias/16_apk_compilacion.txt`. Se instaló con `adb install -r`, abrió y conservó la sesión autenticada; mostró Inicio y la lista vacía sin errores. La prueba interactiva detallada arriba usó el APK debug.
