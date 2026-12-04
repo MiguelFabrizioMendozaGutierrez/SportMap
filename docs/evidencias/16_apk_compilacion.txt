@@ -1,7 +1,7 @@
 Fecha local: 2026-12-03
 Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
 Resultado: build\app\outputs\flutter-apk\app-release.apk
-Tamaño: 56506617 bytes
-SHA256: 8FEF38E40BAE54B6EE0A2C8905F9022341B565CB982393ED71DC5274A2FE1B11
+Tamaño: 56556021 bytes
+SHA256: DC7AAA51BA60D567381A40D55BD5C0EAEF5769B447E2DA7C58CA8820CA084878
 Instalación Android: adb install -r -> Success
-Verificado: inicio, cancha real, foto, mapa, filtros multideportivos y favoritos
+Verificado: inicio, cancha real, foto, mapa, filtros multideportivos, favoritos y apertura de Google Maps desde Cómo llegar (ruta pendiente de visualizar por pantalla inicial de Maps)
