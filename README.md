@@ -56,7 +56,7 @@ https://github.com/MiguelFabrizioMendozaGutierrez/SportMap
 flutter pub get
 flutter run
 
-Antes de ejecutar el flujo completo, configura Firebase y Cloudinary según [docs/CONFIGURACION.md](docs/CONFIGURACION.md). Las reglas de Firestore están en [firestore.rules](firestore.rules). La configuración externa y las pruebas en Android siguen pendientes hasta contar con las credenciales y un dispositivo.
+Firebase y Cloudinary están configurados para el proyecto Android local según [docs/CONFIGURACION.md](docs/CONFIGURACION.md). Las reglas de Firestore están en [firestore.rules](firestore.rules) y fueron publicadas en `sportmap-f08ba`. El APK de entrega se genera en `build/app/outputs/flutter-apk/app-release.apk` (no se versiona). Consulta [docs/PRUEBAS.md](docs/PRUEBAS.md) para las pruebas reales en el emulador y los casos pendientes.
 
 ## Documentación
 

@@ -38,6 +38,7 @@ lib/firebase_options.dart
 *.jks
 *.keystore
 /test_assets/
+/android/.kotlin/
 
 # Symbolication related
 app.*.symbols

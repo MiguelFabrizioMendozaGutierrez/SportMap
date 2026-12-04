@@ -8,4 +8,8 @@ El despliegue de `firestore.rules` terminó correctamente en `sportmap-f08ba` el
 
 Una carga real por la API de Cloudinary con el preset `sportmap_unsigned` devolvió una URL HTTPS, formato JPG, 104043 bytes y carpeta `sportmap/canchas`. La imagen de prueba es una fotografía CC0 de Wikimedia Commons. Registro: `evidencias/07_cloudinary_upload.txt`. Esto comprueba el preset, pero la selección y subida desde Android siguen pendientes.
 
-Casos pendientes de prueba real: registro válido/inválido, login correcto/incorrecto, rutas protegidas, alta/edición/eliminación de cancha y reglas de propiedad, foto Cloudinary, persistencia Firestore, mapa y selección de ubicación, búsqueda/filtro, favoritos SQLite y cierre de sesión.
+El 3 de diciembre de 2026 se compiló `app-debug.apk` (170448755 bytes), se instaló en el emulador Android `Pixel_10_Pro_XL` y se verificó el inicio, la navegación a login y registro, el alta de una cuenta temporal de QA por Firebase Authentication, la llegada a Inicio, la lista vacía de Firestore, el formulario de cancha, la selección de coordenadas en el mapa, las teselas de OpenStreetMap, el selector de fotografías, el estado vacío de Favoritos, el cierre de sesión y un nuevo ingreso con la cuenta de QA. Las capturas originales están en `evidencias/02_android_inicio.png` a `evidencias/11_android_favoritos_vacios.png` según el índice de `EVIDENCIAS.md`. No se creó una cancha ficticia en Firestore.
+
+Casos pendientes de prueba real: registro inválido, login incorrecto, rutas protegidas, alta/edición/eliminación de cancha y reglas de propiedad con usuarios distintos, subida de foto desde Android, persistencia de cancha Firestore, búsqueda/filtro con canchas reales y persistencia SQLite de un favorito tras reinicio.
+
+El mismo día, `flutter build apk --release` terminó correctamente. El APK release tiene 56424685 bytes; ruta y SHA256 constan en `evidencias/16_apk_compilacion.txt`. La prueba interactiva descrita arriba usó el APK debug.
