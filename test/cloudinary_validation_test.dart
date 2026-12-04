@@ -20,4 +20,10 @@ void main() {
       throwsFormatException,
     );
   });
+  test('rechaza archivos vacíos', () {
+    expect(
+      () => validateCourtImage('cancha.jpg', 'image/jpeg', 0),
+      throwsFormatException,
+    );
+  });
 }

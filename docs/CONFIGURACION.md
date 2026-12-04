@@ -8,7 +8,7 @@ Las reglas locales están en `firestore.rules`, enlazadas mediante `firebase.jso
 
 ## Cloudinary
 
-El cloud es `dwawndtij` y el preset unsigned es `sportmap_unsigned`, configurado para `sportmap/canchas` y formatos JPG, JPEG, PNG y WebP. Confirmar en Cloudinary el límite de 5 MB; la validación en la app no protege el servicio por sí sola. Ejecutar:
+El cloud es `dwawndtij` y el preset unsigned es `sportmap_unsigned`, configurado para `sportmap/canchas` y formatos JPG, JPEG, PNG y WebP. Flutter rechaza imágenes de más de 5 MB, pero Cloudinary no admite un límite de tamaño por preset unsigned; esa restricción puede eludirse fuera de la app. Para garantizarla en producción se necesita una subida firmada mediante backend propio que valide el archivo antes de enviarlo. Ejecutar:
 
 ```powershell
 flutter run -d emulator-5554 --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned

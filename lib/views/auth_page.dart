@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
+import '../utils/form_validators.dart';
 
 enum AuthMode { login, register, reset }
 
@@ -43,7 +44,8 @@ class _AuthPageState extends State<AuthPage> {
   final form = GlobalKey<FormState>();
   final name = TextEditingController(),
       email = TextEditingController(),
-      password = TextEditingController();
+      password = TextEditingController(),
+      confirmPassword = TextEditingController();
   bool loading = false, obscure = true;
   String? error;
   @override
@@ -51,6 +53,7 @@ class _AuthPageState extends State<AuthPage> {
     name.dispose();
     email.dispose();
     password.dispose();
+    confirmPassword.dispose();
     super.dispose();
   }
 
@@ -119,9 +122,9 @@ class _AuthPageState extends State<AuthPage> {
                       TextFormField(
                         controller: name,
                         decoration: const InputDecoration(labelText: 'Nombre'),
-                        validator: (v) => (v ?? '').trim().length < 2
-                            ? 'Ingresa tu nombre'
-                            : null,
+                        textCapitalization: TextCapitalization.words,
+                        validator: (v) =>
+                            FormValidators.requiredText(v, 'tu nombre', 2, 120),
                       ),
                       const SizedBox(height: 14),
                     ],
@@ -131,11 +134,7 @@ class _AuthPageState extends State<AuthPage> {
                       decoration: const InputDecoration(
                         labelText: 'Correo electrónico',
                       ),
-                      validator: (v) =>
-                          RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                              .hasMatch(v ?? '')
-                          ? null
-                          : 'Correo inválido',
+                      validator: FormValidators.email,
                     ),
                     if (!reset) ...[
                       const SizedBox(height: 14),
@@ -152,7 +151,20 @@ class _AuthPageState extends State<AuthPage> {
                           ),
                         ),
                         validator: (v) =>
-                            (v ?? '').length < 6 ? 'Mínimo 6 caracteres' : null,
+                            FormValidators.password(v, registration: register),
+                      ),
+                    ],
+                    if (register) ...[
+                      const SizedBox(height: 14),
+                      TextFormField(
+                        controller: confirmPassword,
+                        obscureText: obscure,
+                        decoration: const InputDecoration(
+                          labelText: 'Confirmar contraseña',
+                        ),
+                        validator: (v) => v == password.text
+                            ? null
+                            : 'Las contraseñas no coinciden',
                       ),
                     ],
                     if (error != null)

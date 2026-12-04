@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +11,7 @@ import '../models/court.dart';
 import '../repositories/court_repository.dart';
 import '../services/cloudinary_service.dart';
 import '../viewmodels/auth_viewmodel.dart';
+import '../utils/form_validators.dart';
 import 'home_page.dart';
 
 class CourtFormPage extends StatefulWidget {
@@ -30,10 +33,10 @@ class _CourtFormPageState extends State<CourtFormPage> {
     text: widget.court?.price.toString() ?? '0',
   );
   late final latitude = TextEditingController(
-    text: (widget.court?.latitude ?? -17.3935).toString(),
+    text: widget.court?.latitude.toString() ?? '',
   );
   late final longitude = TextEditingController(
-    text: (widget.court?.longitude ?? -66.1570).toString(),
+    text: widget.court?.longitude.toString() ?? '',
   );
   final mapController = MapController();
   late String sport = widget.court?.sport ?? sports[1];
@@ -41,6 +44,7 @@ class _CourtFormPageState extends State<CourtFormPage> {
       ? {sports[1]}
       : widget.court!.availableSports.toSet();
   late bool isPublic = widget.court?.isPublic ?? true;
+  late bool locationSelected = widget.court != null;
   late LatLng location = LatLng(
     widget.court?.latitude ?? -17.3935,
     widget.court?.longitude ?? -66.1570,
@@ -49,18 +53,35 @@ class _CourtFormPageState extends State<CourtFormPage> {
   bool saving = false;
   String? error;
 
+  Future<void> selectPhoto(ImageSource source) async {
+    final selected = await ImagePicker().pickImage(source: source);
+    if (selected == null) return;
+    try {
+      final size = await selected.length();
+      validateCourtImage(selected.name, selected.mimeType, size);
+      if (mounted)
+        setState(() {
+          photo = selected;
+          error = null;
+        });
+    } on FormatException catch (e) {
+      if (mounted) setState(() => error = e.message);
+    } catch (_) {
+      if (mounted) setState(() => error = 'No se pudo abrir la fotografía');
+    }
+  }
+
   void updateLocationFromFields() {
     final lat = double.tryParse(latitude.text.trim());
     final lon = double.tryParse(longitude.text.trim());
-    if (lat == null ||
-        lon == null ||
-        lat < -90 ||
-        lat > 90 ||
-        lon < -180 ||
-        lon > 180)
+    if (FormValidators.coordinate(latitude.text, latitude: true) != null ||
+        FormValidators.coordinate(longitude.text, latitude: false) != null)
       return;
-    final point = LatLng(lat, lon);
-    setState(() => location = point);
+    final point = LatLng(lat!, lon!);
+    setState(() {
+      location = point;
+      locationSelected = true;
+    });
     mapController.move(point, mapController.camera.zoom);
   }
 
@@ -79,6 +100,10 @@ class _CourtFormPageState extends State<CourtFormPage> {
 
   Future<void> save() async {
     if (!form.currentState!.validate()) return;
+    if (!locationSelected) {
+      setState(() => error = 'Selecciona la ubicación de la cancha');
+      return;
+    }
     if (sport == 'Multideportivo' && selectedSports.isEmpty) {
       setState(() => error = 'Selecciona al menos un deporte');
       return;
@@ -110,7 +135,7 @@ class _CourtFormPageState extends State<CourtFormPage> {
           address: address.text.trim(),
           isPublic: isPublic,
           hours: hours.text.trim(),
-          price: double.parse(price.text),
+          price: double.parse(price.text.trim()),
           imageUrl: url,
           latitude: selectedLatitude,
           longitude: selectedLongitude,
@@ -138,7 +163,8 @@ class _CourtFormPageState extends State<CourtFormPage> {
           TextFormField(
             controller: name,
             decoration: const InputDecoration(labelText: 'Nombre'),
-            validator: required,
+            validator: (v) =>
+                FormValidators.requiredText(v, 'el nombre', 2, 120),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
@@ -182,13 +208,15 @@ class _CourtFormPageState extends State<CourtFormPage> {
             controller: description,
             maxLines: 3,
             decoration: const InputDecoration(labelText: 'Descripción'),
-            validator: required,
+            validator: (v) =>
+                FormValidators.requiredText(v, 'la descripción', 10, 2000),
           ),
           const SizedBox(height: 12),
           TextFormField(
             controller: address,
             decoration: const InputDecoration(labelText: 'Dirección'),
-            validator: required,
+            validator: (v) =>
+                FormValidators.requiredText(v, 'la dirección', 5, 300),
           ),
           const SizedBox(height: 12),
           SwitchListTile(
@@ -199,7 +227,8 @@ class _CourtFormPageState extends State<CourtFormPage> {
           TextFormField(
             controller: hours,
             decoration: const InputDecoration(labelText: 'Horario'),
-            validator: required,
+            validator: (v) =>
+                FormValidators.requiredText(v, 'el horario', 1, 150),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -208,20 +237,37 @@ class _CourtFormPageState extends State<CourtFormPage> {
             decoration: const InputDecoration(
               labelText: 'Precio por hora (Bs)',
             ),
-            validator: (v) => (double.tryParse(v ?? '') ?? -1) < 0
-                ? 'Ingresa un precio válido'
-                : null,
+            validator: FormValidators.price,
           ),
           const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () async {
-              final selected = await ImagePicker().pickImage(
-                source: ImageSource.gallery,
-              );
-              if (selected != null) setState(() => photo = selected);
-            },
-            icon: const Icon(Icons.photo_library_outlined),
-            label: Text(photo?.name ?? 'Seleccionar fotografía'),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => selectPhoto(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('Galería'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => selectPhoto(ImageSource.camera),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: const Text('Tomar foto'),
+              ),
+            ],
+          ),
+          if (photo != null) ...[
+            Text(photo!.name),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.file(
+                File(photo!.path),
+                height: 160,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+          const Text(
+            'JPG, PNG o WebP · máximo 5 MB. Usa una foto de la cancha que tengas permiso para compartir.',
           ),
           const SizedBox(height: 16),
           const Text('Toca el mapa para seleccionar la ubicación'),
@@ -233,6 +279,7 @@ class _CourtFormPageState extends State<CourtFormPage> {
                 initialZoom: 13,
                 onTap: (_, point) => setState(() {
                   location = point;
+                  locationSelected = true;
                   latitude.text = point.latitude.toStringAsFixed(7);
                   longitude.text = point.longitude.toStringAsFixed(7);
                 }),
@@ -244,16 +291,18 @@ class _CourtFormPageState extends State<CourtFormPage> {
                   userAgentPackageName: 'com.sportmap.sportmap',
                 ),
                 MarkerLayer(
-                  markers: [
-                    Marker(
-                      point: location,
-                      child: const Icon(
-                        Icons.location_pin,
-                        color: Color(0xFFB9F567),
-                        size: 40,
-                      ),
-                    ),
-                  ],
+                  markers: locationSelected
+                      ? [
+                          Marker(
+                            point: location,
+                            child: const Icon(
+                              Icons.location_pin,
+                              color: Color(0xFFB9F567),
+                              size: 40,
+                            ),
+                          ),
+                        ]
+                      : [],
                 ),
                 const Align(
                   alignment: Alignment.bottomRight,
@@ -282,14 +331,8 @@ class _CourtFormPageState extends State<CourtFormPage> {
                     signed: true,
                   ),
                   decoration: const InputDecoration(labelText: 'Latitud'),
-                  validator: (value) {
-                    final coordinate = double.tryParse(value?.trim() ?? '');
-                    return coordinate == null ||
-                            coordinate < -90 ||
-                            coordinate > 90
-                        ? 'Latitud inválida'
-                        : null;
-                  },
+                  validator: (value) =>
+                      FormValidators.coordinate(value, latitude: true),
                   onChanged: (_) => updateLocationFromFields(),
                 ),
               ),
@@ -302,14 +345,8 @@ class _CourtFormPageState extends State<CourtFormPage> {
                     signed: true,
                   ),
                   decoration: const InputDecoration(labelText: 'Longitud'),
-                  validator: (value) {
-                    final coordinate = double.tryParse(value?.trim() ?? '');
-                    return coordinate == null ||
-                            coordinate < -180 ||
-                            coordinate > 180
-                        ? 'Longitud inválida'
-                        : null;
-                  },
+                  validator: (value) =>
+                      FormValidators.coordinate(value, latitude: false),
                   onChanged: (_) => updateLocationFromFields(),
                 ),
               ),
@@ -328,6 +365,4 @@ class _CourtFormPageState extends State<CourtFormPage> {
       ),
     ),
   );
-  String? required(String? value) =>
-      (value ?? '').trim().isEmpty ? 'Campo obligatorio' : null;
 }

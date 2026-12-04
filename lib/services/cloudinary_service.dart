@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
 void validateCourtImage(String name, String? mimeType, int byteLength) {
+  if (byteLength <= 0) throw const FormatException('La imagen está vacía');
   if (byteLength > 5 * 1024 * 1024)
     throw const FormatException('La imagen supera 5 MB');
   final lowerName = name.toLowerCase();
