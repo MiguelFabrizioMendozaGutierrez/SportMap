@@ -1,0 +1,8 @@
+Fecha local: 2026-12-07
+Firebase CLI: sesión administradora activa; sportmap-f08ba listado como proyecto actual.
+Firestore rules: compilación correcta; reglas remotas ya actualizadas; deploy completo.
+Firebase Authentication: inicio de sesión real con cuenta QA correcto.
+Firestore: lectura autenticada de Cancha Multifuncional correcta.
+Cloudinary: URL de la fotografía real respondió HTTP 200.
+Android: APK debug y release instalados en emulador; Inicio y Detalle observados.
+No se incluyeron contraseñas, API keys ni tokens en este registro.

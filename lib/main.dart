@@ -36,12 +36,43 @@ class SportMapApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFB9F567),
           brightness: Brightness.dark,
-          surface: const Color(0xFF242C27),
+          surface: const Color(0xFF202A23),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF121714),
+          foregroundColor: Color(0xFFF5F7F5),
+          centerTitle: false,
+        ),
+        cardTheme: CardThemeData(
+          color: const Color(0xFF202A23),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFFB9F567),
+            foregroundColor: const Color(0xFF121714),
+            textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+          ),
+        ),
+        navigationBarTheme: const NavigationBarThemeData(
+          backgroundColor: Color(0xFF202A23),
+          indicatorColor: Color(0xFFB9F567),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0xFF242C27),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+          fillColor: const Color(0xFF202A23),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 18,
+            vertical: 17,
+          ),
         ),
       ),
       routerConfig: buildRouter(auth),

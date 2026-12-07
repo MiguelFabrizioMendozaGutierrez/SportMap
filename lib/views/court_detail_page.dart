@@ -57,39 +57,61 @@ class CourtDetailPage extends StatelessWidget {
           if (court.imageUrl.isNotEmpty)
             ClipRRect(
               borderRadius: BorderRadius.circular(18),
-              child: Image.network(
-                court.imageUrl,
-                height: 250,
-                fit: BoxFit.cover,
+              child: Hero(
+                tag: 'court-${court.id}',
+                child: Image.network(
+                  court.imageUrl,
+                  height: 250,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          const SizedBox(height: 20),
-          Text(court.name, style: Theme.of(context).textTheme.headlineMedium),
-          Text('${court.sport} · ${court.isPublic ? 'Pública' : 'Privada'}'),
+          const SizedBox(height: 24),
+          Text(
+            court.name,
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              Chip(label: Text(court.sport)),
+              Chip(label: Text(court.isPublic ? 'Pública' : 'Privada')),
+              Chip(
+                label: Text(
+                  court.price == 0
+                      ? 'Gratis'
+                      : 'Bs ${court.price.toStringAsFixed(2)} / hora',
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 20),
           Text(court.description),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
+          Text(
+            'UBICACIÓN Y HORARIO',
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: const Color(0xFFB9F567), letterSpacing: 1.4),
+          ),
+          const SizedBox(height: 8),
           ListTile(
             leading: const Icon(Icons.location_on_outlined),
             title: Text(court.address),
             subtitle: Text('${court.latitude}, ${court.longitude}'),
           ),
+          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: () => context.push('/route', extra: court),
             icon: const Icon(Icons.directions),
             label: const Text('Cómo llegar'),
           ),
+          const SizedBox(height: 12),
           ListTile(
             leading: const Icon(Icons.schedule),
             title: Text(court.hours),
-          ),
-          ListTile(
-            leading: const Icon(Icons.payments_outlined),
-            title: Text(
-              court.price == 0
-                  ? 'Gratis'
-                  : 'Bs ${court.price.toStringAsFixed(2)} / hora',
-            ),
           ),
           const SizedBox(height: 20),
           FilledButton.icon(

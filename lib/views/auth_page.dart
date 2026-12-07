@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
 import '../utils/form_validators.dart';
+import '../widgets/sportmap_brand.dart';
 
 enum AuthMode { login, register, reset }
 
@@ -12,22 +13,50 @@ class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.sports_tennis, color: Color(0xFFB9F567), size: 92),
-          const Text(
-            'SPORTMAP',
-            style: TextStyle(fontSize: 36, fontWeight: FontWeight.w900),
+    body: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment(-0.65, -0.55),
+          radius: 1.2,
+          colors: [Color(0xFF344B28), Color(0xFF121714)],
+        ),
+      ),
+      child: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: EntranceFade(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(child: SportMapBrand()),
+                  const SizedBox(height: 34),
+                  Text(
+                    'TU PRÓXIMA CANCHA\nESTÁ MÁS CERCA.',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      height: 1.1,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Encuentra tu próxima cancha',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 42),
+                  FilledButton.icon(
+                    onPressed: () => context.go('/login'),
+                    icon: const Icon(Icons.arrow_forward),
+                    label: const Text('Comenzar'),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const Text('Encuentra tu próxima cancha'),
-          const SizedBox(height: 48),
-          FilledButton(
-            onPressed: () => context.go('/login'),
-            child: const Text('Comenzar'),
-          ),
-        ],
+        ),
       ),
     ),
   );
@@ -101,12 +130,8 @@ class _AuthPageState extends State<AuthPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(
-                      Icons.sports_tennis,
-                      color: Color(0xFFB9F567),
-                      size: 76,
-                    ),
-                    const SizedBox(height: 32),
+                    const Center(child: SportMapBrand()),
+                    const SizedBox(height: 40),
                     Text(
                       reset
                           ? 'Recuperar contraseña'
