@@ -1,0 +1,7 @@
+Fecha local: 2026-12-07
+Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
+Resultado: build\app\outputs\flutter-apk\app-release.apk
+Tamaño: 57246086 bytes
+SHA256: 2F30FC1E6ED72F3BA896B2EAE1276C7D8076373C4563133B204DCE956031997A
+Instalación Android: adb install -r -> Success
+Verificado: APK release instalado en teléfono TECNO LH7n y app abierta. Favoritos y Perfil verificados visualmente en APK debug del emulador; favorito SQLite persistió sin conexión tras reinicio.
