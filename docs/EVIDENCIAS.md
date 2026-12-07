@@ -13,3 +13,5 @@ Capturas locales `20_android_cancha_real_inicio.png`, `21_android_cancha_real_de
 `30_android_ruta_interna.png` muestra la ruta peatonal real calculada por Valhalla y dibujada sobre OpenStreetMap en Android. También queda local y fuera de Git.
 
 El 7 de diciembre se capturaron `31_android_nueva_interfaz_inicio.png` y `32_android_nuevo_detalle.png` desde el APK actualizado en el emulador. Muestran la identidad visual nueva, la foto de la cancha y las acciones del detalle. Quedan locales porque incluyen personas. `33_integraciones_2026-12-07.txt` registra las comprobaciones reales de Authentication, Firestore, Cloudinary y el despliegue de reglas sin guardar credenciales.
+
+`34_android_favoritos_nuevo.png` y `35_android_perfil_nuevo.png` muestran el nuevo diseño de Favoritos y Perfil en el emulador. La captura de Favoritos incluye la foto con personas y permanece local, fuera de Git.
