@@ -1,73 +1,85 @@
 ﻿# SportMap
 
-Encuentra tu proxima cancha.
+Encuentra tu próxima cancha.
 
-## Descripcion
+Aplicación móvil Android, hecha con Flutter, para descubrir, registrar y localizar canchas deportivas en mapas interactivos.
 
-Aplicacion movil para descubrir, registrar y localizar
-canchas deportivas mediante mapas interactivos.
+- **Asignatura:** Programación Móvil · Proyecto Flutter (Univalle)
+- **Integrante:** Miguel Fabrizio Mendoza Gutierrez (proyecto individual)
+- **Tablero Trello:** https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter
+- **Repositorio:** https://github.com/MiguelFabrizioMendozaGutierrez/SportMap
+- **Pull request principal:** https://github.com/MiguelFabrizioMendozaGutierrez/SportMap/pull/1
 
-## Integrante
+## Funcionalidades
 
-Miguel Fabrizio Mendoza Gutierrez
+- Registro, inicio y cierre de sesión con Firebase Authentication, y recuperación de contraseña.
+- Listado de canchas desde Cloud Firestore, con búsqueda y filtro por deporte (canchas multideportivas incluidas).
+- Registro y edición de canchas con fotografía de galería o cámara, subida a Cloudinary.
+- Selección de la ubicación tocando el mapa (OpenStreetMap mediante `flutter_map`).
+- Mapa con marcadores de todas las canchas y detalle de cada una.
+- Ruta a pie o en auto hasta la cancha, dibujada dentro de la app (servicio Valhalla).
+- Favoritos guardados en SQLite por usuario, disponibles sin conexión.
+- Perfil con los datos de la cuenta y las canchas propias.
+- Validaciones de formularios, estados de carga y mensajes de error.
 
-Modalidad: Individual.
+## Arquitectura y tecnologías
 
-## Roles asignados
+| Capa | Carpeta | Contenido |
+| --- | --- | --- |
+| Vistas | `lib/views`, `lib/widgets` | Pantallas Material 3 e identidad visual |
+| ViewModel | `lib/viewmodels` | `AuthViewModel` (sesión) expuesto con Provider |
+| Modelos | `lib/models` | `Court` |
+| Repositorios | `lib/repositories` | Acceso a Firestore |
+| Servicios | `lib/services` | Cloudinary, SQLite (favoritos) y rutas |
+| Rutas | `lib/routes` | `go_router` con redirección de rutas privadas |
+| Utilidades | `lib/utils` | Filtros y validadores |
 
-- Planificacion y gestion del proyecto.
-- Diseno de interfaces.
-- Desarrollo Flutter.
-- Integracion de bases de datos.
-- Pruebas y documentacion.
+Flutter/Dart · MVVM · Provider · go_router · Firebase Authentication · Cloud Firestore · SQLite (sqflite) · OpenStreetMap (flutter_map) · Cloudinary · Geolocator · Valhalla.
 
-## MVP
+Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Reglas de Firestore en [firestore.rules](firestore.rules).
 
-- Registro e inicio de sesion.
-- Listado de canchas deportivas.
-- Registro de canchas con fotografia.
-- Seleccion de ubicacion mediante mapa.
-- Visualizacion de detalles.
-- Favoritos almacenados localmente.
-- Cierre de sesion.
+## Ejecución
 
-## Tecnologías integradas en código
-
-- Flutter y Dart
-- Arquitectura MVVM
-- Provider
-- GoRouter
-- Firebase Authentication
-- Cloud Firestore
-- SQLite
-- OpenStreetMap
-- Cloudinary
-
-## Tablero Trello
-
-https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter
-
-## Repositorio GitHub
-
-https://github.com/MiguelFabrizioMendozaGutierrez/SportMap
-
-## Ejecucion
-
+```
 flutter pub get
 flutter run
+```
 
-Firebase y Cloudinary están configurados para el proyecto Android local según [docs/CONFIGURACION.md](docs/CONFIGURACION.md). Las reglas de Firestore están en [firestore.rules](firestore.rules) y fueron publicadas en `sportmap-f08ba`. El APK de entrega se genera en `build/app/outputs/flutter-apk/app-release.apk` (no se versiona). Consulta [docs/PRUEBAS.md](docs/PRUEBAS.md) para las pruebas reales en el emulador y los casos pendientes.
+La configuración de Firebase y Cloudinary se describe en [docs/CONFIGURACION.md](docs/CONFIGURACION.md).
 
-## Documentación
+## Pruebas
 
-Consulta `docs/ARQUITECTURA.md`, `docs/MANUAL_USUARIO.md`, `docs/PRUEBAS.md`, los informes académicos, guiones y la lista de evidencias en `docs/`.
+```
+flutter analyze
+flutter test
+```
+
+Último registro (11/12/2026): `flutter analyze` sin incidencias y 12 pruebas aprobadas. Las pruebas manuales en Android están en [docs/PRUEBAS.md](docs/PRUEBAS.md).
+
+## APK
+
+```
+flutter build apk --release
+```
+
+El archivo queda en `build/app/outputs/flutter-apk/app-release.apk` (no se versiona en Git). Tamaño y SHA256 en [docs/evidencias/16_apk_compilacion.txt](docs/evidencias/16_apk_compilacion.txt).
+
+## Documentación y entrega
+
+- [CHANGELOG.md](CHANGELOG.md): historial de cambios.
+- [docs/APORTES_INDIVIDUALES.md](docs/APORTES_INDIVIDUALES.md): aportes con enlaces a commits y PR.
+- [docs/GUION_VIDEO.md](docs/GUION_VIDEO.md): guion del video demostrativo (5 a 8 minutos).
+- [docs/ENTREGA.md](docs/ENTREGA.md): lista de verificación y texto para el comentario de la tarea.
+- `docs/SportMap_Presentacion.pptx`: presentación de 10 diapositivas.
+- [docs/MANUAL_USUARIO.md](docs/MANUAL_USUARIO.md), [docs/INFORME_FINAL.md](docs/INFORME_FINAL.md), [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md).
 
 ## Cronograma
 
-- 02/12/2026: Planificacion y estructura inicial.
-- 07/12/2026: Avance funcional del MVP.
-- 09/12/2026: Entrega final.
+- 02/12/2026: planificación, estructura inicial e integración de Firebase y Cloudinary.
+- 03/12/2026: pruebas en Android, cancha real, rutas internas y validaciones.
+- 07/12/2026: nueva identidad visual, Favoritos y Perfil rediseñados.
+- 11/12/2026: entrega final (APK, presentación, video y documentación).
 
 ## Estado
 
-Implementación inicial del flujo MVP en una rama funcional. El funcionamiento extremo a extremo requiere configurar Firebase y Cloudinary y ejecutar pruebas reales en Android.
+MVP funcional probado en emulador Android y en un teléfono físico. Pendientes conocidos: pruebas instrumentadas de reglas de Firestore con escrituras ajenas, GPS automático en más dispositivos y navegación paso a paso.

@@ -5,3 +5,11 @@ Tamaño: 57246086 bytes
 SHA256: 2F30FC1E6ED72F3BA896B2EAE1276C7D8076373C4563133B204DCE956031997A
 Instalación Android: adb install -r -> Success
 Verificado: APK release instalado en teléfono TECNO LH7n y app abierta. Favoritos y Perfil verificados visualmente en APK debug del emulador; favorito SQLite persistió sin conexión tras reinicio.
+
+Fecha local: 2026-12-11 (recompilación de entrega)
+Comprobación previa: flutter analyze -> No issues found; flutter test -> 12 pruebas aprobadas.
+Compilación: flutter build apk --release --dart-define=CLOUDINARY_CLOUD_NAME=dwawndtij --dart-define=CLOUDINARY_UPLOAD_PRESET=sportmap_unsigned
+Tamaño: 57246086 bytes
+SHA256: 2F30FC1E6ED72F3BA896B2EAE1276C7D8076373C4563133B204DCE956031997A
+Nota: el SHA256 coincide con el APK instalado y abierto en el teléfono TECNO LH7n el 2026-12-07, por lo que es el mismo binario ya probado.
+Advertencia: compilar sin los --dart-define produce un APK donde la subida a Cloudinary falla.
