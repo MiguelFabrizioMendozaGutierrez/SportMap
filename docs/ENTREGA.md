@@ -2,8 +2,8 @@
 
 | # | Entregable | Dónde está | Estado |
 | --- | --- | --- | --- |
-| 1 | Trello | https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter | Revisar: tarjetas en «Hecho», responsable, listas de verificación marcadas y tablero visible para el docente. |
-| 2 | GitHub | https://github.com/MiguelFabrizioMendozaGutierrez/SportMap | README e historial (CHANGELOG.md) listos. Falta: subir la rama y fusionar la [PR #1](https://github.com/MiguelFabrizioMendozaGutierrez/SportMap/pull/1) para que `main` tenga el código final. |
+| 1 | Trello | https://trello.com/b/QVuqZFvg/sportmap-proyecto-flutter (el enlace de invitación va solo en el comentario de la tarea) | Revisar: tarjetas en «Hecho», responsable, listas de verificación marcadas y tablero visible para el docente. |
+| 2 | GitHub | https://github.com/MiguelFabrizioMendozaGutierrez/SportMap | README, historial (CHANGELOG.md) y commit final subidos a la rama. Falta: fusionar la [PR #1](https://github.com/MiguelFabrizioMendozaGutierrez/SportMap/pull/1) para que `main` tenga el código final. |
 | 3 | Aportes individuales | [APORTES_INDIVIDUALES.md](APORTES_INDIVIDUALES.md) | Listo, con enlaces a cada commit y a la PR. |
 | 4 | APK de Android | `entrega/SportMap-1.0.0.apk` (54,6 MB) | Listo. SHA256 igual al APK probado en el teléfono TECNO LH7n ([registro](evidencias/16_apk_compilacion.txt)). |
 | 5 | Video (5–8 min) | Por grabar según [GUION_VIDEO.md](GUION_VIDEO.md) | Pendiente: lo graba el integrante. |
